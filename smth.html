@@ -1,0 +1,129 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Little Love ♡</title>
+
+<style>
+body {
+    background: #ffe8f3;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: #b65c91;
+    padding: 60px 15px;
+}
+
+.card {
+    background: white;
+    max-width: 350px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px #e9a5cc66;
+}
+
+.cat {
+    font-size: 100px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.cat:hover {
+    transform: scale(1.2) rotate(-10deg);
+}
+
+h1 {
+    font-size: 27px;
+}
+
+p {
+    color: #c58aab;
+}
+
+button {
+    background: #f5a6ce;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #df7bb0;
+}
+
+#message {
+    margin-top: 25px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    animation: fly 2s forwards;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-180px) rotate(40deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div style="font-size:13px">♡ YOUR DAILY DOSE OF LOVE ♡</div>
+
+    <h1>Hi, cutie! 🎀</h1>
+
+    <div class="cat" onclick="love()">🐱</div>
+
+    <p>IDK</p>
+
+    <button onclick="love()">CLICK IF U ARE NOT A PIC 💗</button>
+
+    <div id="message">Click the button! ♡</div>
+</div>
+
+<script>
+const messages = [
+    "U ARE STILL PIC 💗",
+    "Sending you 1000 hugs! 🧸",
+    "You deserve all the happiness! 🌸",
+    "I LOVE U 🐱",
+    "Today is going to be magical! ✨",
+    "FUCK YOU💕"
+];
+
+function love() {
+    const random = Math.floor(Math.random() * messages.length);
+
+    document.getElementById("message").textContent =
+        messages[random];
+
+    for (let i = 0; i < 8; i++) {
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.textContent = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "70vh";
+        heart.style.fontSize = "25px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
